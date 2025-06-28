@@ -99,13 +99,13 @@ router.post('/login',async (req, res) => {
             httpOnly: true,
             maxAge: 60 * 60 * 1000                         
         }).status(200).json({ message: 'Login successful' });
-        } /*else if(role=='student'){
+        }else if(role=='student'){
              const student = await Student.findOne({ studentId: user._id.toString() });
             if (!student) {
                 return res.status(404).json({ error: 'Student not found' });
             }
             res.status(200).json({ message: 'Login successful', user:student });
-        }*/
+        }
 
     } catch (error) {
         console.error('Error logging in:', error);
